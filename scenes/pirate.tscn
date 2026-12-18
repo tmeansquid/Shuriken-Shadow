@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://cfhy3em57im63"]
+
+[ext_resource type="Texture2D" uid="uid://du3elh1ymggkv" path="res://assets/pirate.png" id="1_wpigy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ojc6"]
+atlas = ExtResource("1_wpigy")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yronr"]
+atlas = ExtResource("1_wpigy")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_twq3p"]
+atlas = ExtResource("1_wpigy")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fptya"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ojc6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yronr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_twq3p")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="Pirate" type="CharacterBody2D"]
+scale = Vector2(0.5, 0.5)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-15, 9, -29, 0, -31, -6, -27, -9, -31, -12, -30, -17, -22, -22, -19, -29, -14, -33, -4, -32, 0, -29, 4, -29, 6, -32, 16, -32, 24, -25, 25, -20, 22, -18, 22, -14, 26, -15, 30, -13, 29, -16, 30, -12, 23, -8, 30, -6, 29, -1, 23, 4, 19, 7, 14, 9, 13, 11, 16, 17, 14, 22, 18, 24, 17, 28, 16, 31, 10, 28, 6, 27, 6, 29, 2, 29, -3, 27, -6, 30, -9, 31, -11, 26, -16, 28, -18, 28, -18, 25, -15, 25, -15, 21, -14, 16)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_fptya")
+autoplay = "default"
+frame_progress = 0.32952952

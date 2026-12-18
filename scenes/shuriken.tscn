@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://bwsjs6mc5xpri"]
+
+[ext_resource type="Texture2D" uid="uid://30qni2absu8m" path="res://assets/shuriken.png" id="1_7ccba"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k18gy"]
+atlas = ExtResource("1_7ccba")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0rvwh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k18gy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Shuriken" type="Area2D"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-1, -8, 1, -8, 1, -5, 2, -5, 2, -3, 3, -3, 3, -2, 5, -2, 5, -1, 8, -1, 8, 1, 5, 1, 5, 2, 3, 2, 3, 3, 2, 3, 2, 5, 1, 5, 1, 8, -1, 8, -1, 5, -2, 5, -2, 3, -3, 3, -3, 2, -5, 2, -5, 1, -8, 1, -8, -1, -5, -1, -5, -2, -3, -2, -3, -3, -2, -3, -2, -5, -1, -5)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_0rvwh")

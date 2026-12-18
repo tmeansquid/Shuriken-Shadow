@@ -1,0 +1,58 @@
+[gd_scene load_steps=9 format=3 uid="uid://6qpu4xdoe0w"]
+
+[ext_resource type="Texture2D" uid="uid://dop2yrxuncr8x" path="res://assets/slurge.png" id="1_cwgx1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l355b"]
+radius = 8.062258
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntvuy"]
+atlas = ExtResource("1_cwgx1")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_utr7f"]
+atlas = ExtResource("1_cwgx1")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_36h04"]
+atlas = ExtResource("1_cwgx1")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_onm5c"]
+atlas = ExtResource("1_cwgx1")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0r8kr"]
+atlas = ExtResource("1_cwgx1")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uw8gj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ntvuy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_utr7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_36h04")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_onm5c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0r8kr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="Slurge" type="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_l355b")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_uw8gj")
+frame_progress = 0.45060563
