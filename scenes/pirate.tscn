@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://cfhy3em57im63"]
 
-[ext_resource type="Script" uid="uid://di45d7ewxrmjk" path="res://scenes/pirate.gd" id="1_1ojc6"]
+[ext_resource type="Script" uid="uid://di45d7ewxrmjk" path="res://scripts/pirate.gd" id="1_1ojc6"]
 [ext_resource type="Texture2D" uid="uid://du3elh1ymggkv" path="res://assets/pirate.png" id="1_wpigy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1ojc6"]
@@ -55,3 +55,6 @@ shape = SubResource("CircleShape2D_wpigy")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
 avoidance_enabled = true
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
